@@ -1,4 +1,17 @@
 document.addEventListener('DOMContentLoaded', () => {
+    
+    // ***************************************************************
+    // *** الكود الجديد: إعادة التوجيه إلى الصفحة الرئيسية عند التحديث ***
+    // ***************************************************************
+    
+    // التحقق مما إذا كانت الصفحة قد تم تحميلها نتيجة للتحديث (Reload)
+    // قيمة 1 تعني NAVIGATION_TYPE_RELOAD
+    if (performance.navigation.type === 1) {
+        // إعادة التوجيه إلى index.html
+        window.location.href = 'index.html';
+        return; // إيقاف تنفيذ باقي الكود الخاص بهذه الصفحة (الخريطة أو الفيديو)
+    }
+
     // ***************************************************************
     
     // 1. محاولة فورية للتمرير (مفيدة لمعظم المتصفحات)
@@ -30,9 +43,8 @@ document.addEventListener('DOMContentLoaded', () => {
         }).setView([26.9206, 26.8025], 6); // [Latitude, Longitude], initial zoom level for Egypt
 
         // 2. Add the base map layer (tiles)
-        L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png', {
-            attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors &copy; <a href="https://carto.com/attributions">CARTO</a>',
-            subdomains: 'abcd'
+        L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}', {
+            attribution: 'Tiles &copy; Esri &mdash; Source: Esri, DeLorme, NAVTEQ, USGS, Intermap, iPC, NRCAN, Esri Japan, METI, Esri China (Hong Kong), Esri Korea, Esri (Thailand), TomTom, 2012'
         }).addTo(map);
 
         // 3. Define airport data (البيانات التي تم إرسالها سابقاً)
@@ -65,12 +77,6 @@ document.addEventListener('DOMContentLoaded', () => {
                         title: "Training Manager",
                         functions: "<ul><li>Passenger</li><li>Ramp</li><li>Load Control</li><li>SMS</li><li>SABRE</li><li>ALTEA CM</li></ul>",
                         image: "Images/572.jpeg"
-                    },
-                    {
-                        name: "Eng. Mohamed Yousef",
-                        title: "Training Supervisor",
-                        functions: "<ul><li>Passenger</li><li>Ramp</li><li>Baggage Service & World Tracer</li><li>SMS</li><li>iPort</li><li>ALTEA CM</li><li>CRANE</li></ul>",
-                        image: "Images/847.jpg"
                     },
                     {
                         name: "Mr. Ahmad Abdalla",
@@ -128,12 +134,6 @@ document.addEventListener('DOMContentLoaded', () => {
                         image: "Images/572.jpeg"
                     },
                     {
-                        name: "Eng. Mohamed Yousef",
-                        title: "Training Supervisor",
-                        functions: "<ul><li>Passenger</li><li>Ramp</li><li>Baggage Service & World Tracer</li><li>SMS</li><li>iPort</li><li>ALTEA CM</li><li>CRANE</li></ul>",
-                        image: "Images/847.jpg"
-                    },
-                    {
                         name: "Mr. Ahmad Abdalla",
                         title: "Quality Supervisor",
                         functions: "<ul><li>Passenger</li><li>Ramp</li><li>Baggage Service & World Tracer</li><li>iPort</li></ul>",
@@ -142,7 +142,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 ]
             },
             {
-                name: "HBE",
+                name: "ALY",
                 lat: 30.9200,
                 lng: 29.6950,
                 trainers: [
@@ -169,12 +169,6 @@ document.addEventListener('DOMContentLoaded', () => {
                         title: "Training Manager",
                         functions: "<ul><li>Passenger</li><li>Ramp</li><li>Load Control</li><li>SMS</li><li>SABRE</li><li>ALTEA CM</li></ul>",
                         image: "Images/572.jpeg"
-                    },
-                    {
-                        name: "Eng. Mohamed Yousef",
-                        title: "Training Supervisor",
-                        functions: "<ul><li>Passenger</li><li>Ramp</li><li>Baggage Service & World Tracer</li><li>SMS</li><li>iPort</li><li>ALTEA CM</li><li>CRANE</li></ul>",
-                        image: "Images/847.jpg"
                     },
                     {
                         name: "Mr. Ahmad Abdalla",
@@ -220,12 +214,6 @@ document.addEventListener('DOMContentLoaded', () => {
                         image: "Images/572.jpeg"
                     },
                     {
-                        name: "Eng. Mohamed Yousef",
-                        title: "Training Supervisor",
-                        functions: "<ul><li>Passenger</li><li>Ramp</li><li>Baggage Service & World Tracer</li><li>SMS</li><li>iPort</li><li>ALTEA CM</li><li>CRANE</li></ul>",
-                        image: "Images/847.jpg"
-                    },
-                    {
                         name: "Mr. Ahmad Abdalla",
                         title: "Quality Supervisor",
                         functions: "<ul><li>Passenger</li><li>Ramp</li><li>Baggage Service & World Tracer</li><li>iPort</li></ul>",
@@ -246,7 +234,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 ]
             },
             {
-                name: "HRG",
+                name: "HRG & RMF",
                 lat: 27.1770,
                 lng: 33.7990,
                 trainers: [
@@ -275,12 +263,6 @@ document.addEventListener('DOMContentLoaded', () => {
                         image: "Images/572.jpeg"
                     },
                     {
-                        name: "Eng. Mohamed Yousef",
-                        title: "Training Supervisor",
-                        functions: "<ul><li>Passenger</li><li>Ramp</li><li>Baggage Service & World Tracer</li><li>SMS</li><li>iPort</li><li>ALTEA CM</li><li>CRANE</li></ul>",
-                        image: "Images/847.jpg"
-                    },
-                    {
                         name: "Mr. Ahmad Abdalla",
                         title: "Quality Supervisor",
                         functions: "<ul><li>Passenger</li><li>Ramp</li><li>Baggage Service & World Tracer</li><li>iPort</li></ul>",
@@ -307,7 +289,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 ]
             },
             {
-                name: "LXR",
+                name: "LXR & ASW",
                 lat: 25.6720,
                 lng: 32.7030,
                 trainers: [
@@ -336,12 +318,6 @@ document.addEventListener('DOMContentLoaded', () => {
                         image: "Images/572.jpeg"
                     },
                     {
-                        name: "Eng. Mohamed Yousef",
-                        title: "Training Supervisor",
-                        functions: "<ul><li>Passenger</li><li>Ramp</li><li>Baggage Service & World Tracer</li><li>SMS</li><li>iPort</li><li>ALTEA CM</li><li>CRANE</li></ul>",
-                        image: "Images/847.jpg"
-                    },
-                    {
                         name: "Mr. Ahmad Abdalla",
                         title: "Quality Supervisor",
                         functions: "<ul><li>Passenger</li><li>Ramp</li><li>Baggage Service & World Tracer</li><li>iPort</li></ul>",
@@ -350,7 +326,7 @@ document.addEventListener('DOMContentLoaded', () => {
                 ]
             },
             {
-                name: "HMB",
+                name: "HMB & ATZ",
                 lat: 26.3392,
                 lng: 31.7378,
                 trainers: [
@@ -377,12 +353,6 @@ document.addEventListener('DOMContentLoaded', () => {
                         title: "Training Manager",
                         functions: "<ul><li>Passenger</li><li>Ramp</li><li>Load Control</li><li>SMS</li><li>SABRE</li><li>ALTEA CM</li></ul>",
                         image: "Images/572.jpeg"
-                    },
-                    {
-                        name: "Eng. Mohamed Yousef",
-                        title: "Training Supervisor",
-                        functions: "<ul><li>Passenger</li><li>Ramp</li><li>Baggage Service & World Tracer</li><li>SMS</li><li>iPort</li><li>ALTEA CM</li><li>CRANE</li></ul>",
-                        image: "Images/847.jpg"
                     },
                     {
                         name: "Mr. Ahmad Abdalla",
@@ -482,4 +452,94 @@ document.addEventListener('DOMContentLoaded', () => {
             });
         });
     } // End of mapElement check
+
+
+    // *****************************************************************
+    // *** محرك الفيديوهات (يشتغل فقط إذا كان العنصر #video-links موجوداً) ***
+    // *****************************************************************
+    const videoLinksContainer = document.getElementById('video-links');
+    if (videoLinksContainer) {
+        const videoDisplay = document.getElementById('video-display');
+        const videoMessage = document.getElementById('video-message');
+        const currentVideoTitle = document.getElementById('current-video-title');
+        const baseVideoPath = 'Videos/'; 
+
+        const videoTopics = {
+            "Passengers Service": [
+                { name: "Passengers Service - Part 1", file: "Passenger Service P1.mp4" },
+                { name: "Passengers Service - Part 2", file: "Passenger Service P2.mp4" },
+                { name: "Passengers Service - Part 3", file: "Passenger Service P3.mp4" },
+            ],
+            "Schengen Visa": [
+                { name: "Schengen Visa & Travel Documents - Part 1", file: "Schengen Visa P1.mp4" },
+                { name: "Schengen Visa & Travel Documents - Part 2", file: "Schengen Visa P2.mp4" },
+            ],
+            "Lost & Found": [
+                { name: "Lost & Found", file: "lost and found training(1).mp4" },
+            ],
+            "Turnaround Coordination": [
+            ],
+            "Load Control": [
+            ],
+            "SMS": [
+                { name: "Safety Management System - Part 1", file: "IAB SMS P1.mp4" },
+                { name: "Safety Management System - Part 2", file: "IAB SMS P2.mp4" },
+            ]
+        };
+
+        // وظيفة لعرض الفيديو وتشغيله تلقائيًا
+        function displayVideo(videoFile, videoName, topicFolder) {
+            const fullPath = baseVideoPath + topicFolder + '/' + videoFile;
+            
+            currentVideoTitle.textContent = `${videoName}`; 
+            currentVideoTitle.style.display = 'block';
+
+            videoMessage.style.display = 'none';
+
+            videoDisplay.src = fullPath;
+            videoDisplay.load(); 
+            videoDisplay.style.display = 'block';
+
+            videoDisplay.play().catch(error => {
+                console.error("Error attempting to play video:", error);
+            });
+        }
+
+        // إنشاء أقسام التوبيكات وأزرار الروابط في الواجهة
+        for (const topic in videoTopics) {
+            if (videoTopics.hasOwnProperty(topic)) {
+                
+                const topicContainer = document.createElement('div');
+                topicContainer.className = 'topic-header-container';
+                
+                const topicHeader = document.createElement('h3');
+                topicHeader.textContent = topic;
+                topicHeader.className = 'topic-header';
+                topicContainer.appendChild(topicHeader);
+                
+                const dropdownContent = document.createElement('div');
+                dropdownContent.className = 'dropdown-content';
+                
+                videoTopics[topic].forEach(video => {
+                    const button = document.createElement('button');
+                    button.className = 'video-link-btn';
+                    button.textContent = video.name;
+                    
+                    button.addEventListener('click', () => {
+                        displayVideo(video.file, video.name, topic); 
+                    });
+
+                    dropdownContent.appendChild(button);
+                });
+
+                topicContainer.appendChild(dropdownContent);
+                videoLinksContainer.appendChild(topicContainer);
+            }
+        }
+
+        // إجراء لمنع النقر بالزر الأيمن على مشغل الفيديو
+        videoDisplay.addEventListener('contextmenu', (e) => {
+            e.preventDefault();
+        });
+    } // End of videoLinksContainer check
 });
